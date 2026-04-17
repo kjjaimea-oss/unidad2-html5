@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Página HTML5 – Unidad 2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rojo:   #c0392b;
+      --oscuro: #1a1a2e;
+      --claro:  #f5f0eb;
+      --gris:   #e8e2da;
+      --texto:  #2d2d2d;
+      --borde:  #c0392b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--claro);
+      color: var(--texto);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--oscuro);
+      color: #fff;
+      padding: 2.5rem 2rem 2rem;
+      border-bottom: 5px solid var(--rojo);
+      position: relative;
+      overflow: hidden;
+    }
+    header::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 220px; height: 220px;
+      background: var(--rojo);
+      opacity: .12;
+      border-radius: 50%;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      letter-spacing: -.5px;
+      line-height: 1.2;
+    }
+    header p {
+      margin-top: .5rem;
+      font-size: .95rem;
+      opacity: .75;
+      letter-spacing: .5px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      background: var(--rojo);
+      padding: .9rem 2rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .95rem;
+      letter-spacing: .3px;
+      padding: .2rem .5rem;
+      border-bottom: 2px solid transparent;
+      transition: border-color .2s;
+    }
+    nav a:hover { border-bottom-color: #fff; }
+
+    /* ── LAYOUT ── */
+    .contenedor {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    /* ── SECTION ── */
+    section {
+      background: #fff;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 2px 12px rgba(0,0,0,.07);
+    }
+    section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--rojo);
+      border-left: 4px solid var(--rojo);
+      padding-left: .75rem;
+      margin-bottom: 1.2rem;
+    }
+    section p {
+      line-height: 1.75;
+      color: #444;
+    }
+
+    /* ── TABLA ── */
+    .tabla-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .95rem;
+    }
+    th {
+      background: var(--oscuro);
+      color: #fff;
+      padding: .75rem 1rem;
+      text-align: left;
+      font-weight: 500;
+      letter-spacing: .3px;
+    }
+    td {
+      padding: .7rem 1rem;
+      border-bottom: 1px solid var(--gris);
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: var(--claro); }
+    tr:hover td { background: #fce8e6; transition: background .15s; }
+
+    /* ── IMAGEN ── */
+    .img-wrap {
+      border-radius: 8px;
+      overflow: hidden;
+      border: 3px solid var(--gris);
+    }
+    .img-wrap img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      max-height: 320px;
+    }
+    .img-caption {
+      background: var(--gris);
+      padding: .5rem 1rem;
+      font-size: .85rem;
+      color: #666;
+      font-style: italic;
+    }
+
+    /* ── INFO PERSONAL ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: .5rem;
+    }
+    .info-item {
+      background: var(--claro);
+      border-radius: 6px;
+      padding: .9rem 1.1rem;
+      border-left: 3px solid var(--rojo);
+    }
+    .info-item span {
+      display: block;
+      font-size: .75rem;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: #888;
+      margin-bottom: .25rem;
+    }
+    .info-item strong {
+      font-size: 1rem;
+      color: var(--oscuro);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--oscuro);
+      color: #aaa;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: .88rem;
+      border-top: 4px solid var(--rojo);
+    }
+    footer strong { color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Ejercicio 1: header con título -->
+  <header>
+    <h1>Mi Página con HTML5</h1>
+    <p>Unidad 2 – Etiquetas semánticas, tablas y multimedia</p>
+  </header>
+
+  <!-- Ejercicio 1: nav con dos enlaces -->
+  <nav>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#datos">Mis datos</a>
+    <a href="#galeria">Galería</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <div class="contenedor">
+
+    <!-- Ejercicio 1: section con texto -->
+    <section id="sobre-mi">
+      <h2>Sobre mí</h2>
+      <p>
+        ¡Hola! Soy estudiante de Ingeniería de Sistemas en la Universidad Francisco de Paula Santander.
+        En esta página aplico los conceptos de HTML5 vistos en la Unidad 2: etiquetas semánticas,
+        tablas y elementos multimedia. Cada sección corresponde a uno de los ejercicios prácticos
+        del taller.
+      </p>
+    </section>
+
+    <!-- Ejercicio 2: tabla con 2 columnas y 3 filas de datos -->
+    <section id="datos">
+      <h2>Mis datos académicos</h2>
+      <div class="tabla-wrap">
+        <table>
+          <tr>
+            <th>Campo</th>
+            <th>Información</th>
+          </tr>
+          <tr>
+            <td>Nombre completo</td>
+            <td>Tu Nombre Aquí</td>
+          </tr>
+          <tr>
+            <td>Programa</td>
+            <td>Ingeniería de Sistemas</td>
+          </tr>
+          <tr>
+            <td>Materia</td>
+            <td>Desarrollo de Aplicaciones Web</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <!-- Ejercicio 3: imagen con atributo alt -->
+    <section id="galeria">
+      <h2>Galería</h2>
+      <div class="img-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=900&q=80"
+          alt="Pantalla de computador mostrando código de programación"
+        />
+      </div>
+      <p class="img-caption">Imagen: Código de programación – Unsplash (imagen de ejemplo)</p>
+    </section>
+
+    <!-- Ejercicio 4 (Reto): información personal -->
+    <section id="contacto">
+      <h2>Información personal</h2>
+      <div class="info-grid">
+        <div class="info-item">
+          <span>Nombre</span>
+          <strong>Tu Nombre</strong>
+        </div>
+        <div class="info-item">
+          <span>Ciudad</span>
+          <strong>Ocaña, Colombia</strong>
+        </div>
+        <div class="info-item">
+          <span>Universidad</span>
+          <strong>UFPS</strong>
+        </div>
+        <div class="info-item">
+          <span>Semestre</span>
+          <strong>2026 – I</strong>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Ejercicio 1: footer con nombre -->
+  <footer>
+    Desarrollado por <strong>Tu Nombre Aquí</strong> · Ingeniería de Sistemas · UFPS 2026
+  </footer>
+
+</body>
+</html>
